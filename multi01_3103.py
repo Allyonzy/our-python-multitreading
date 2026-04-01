@@ -6,6 +6,15 @@ def download_and_safe(url, timeout=10):
     """
     Загружает страницу по URL и сохраняет в файл в папке downloads.
     Возвращает строку с результатом.
+       Args:
+        url (str): ссылка на сайт для сохранения данных
+        timeout (int, optional): время ожидания сайта. По умолчанию, 10 с.
+
+    Raises:
+        requests.exceptions.RequestException: исключение о том, что сайт не доступен
+
+    Returns:
+        str: сообщение о результатах работы
     """
     filename = url.replace("https://", "").replace("http://", "")
     filename = filename.replace("/", "_").replace(":", "_").replace("?", "_").replace("&", "_") + ".html"
